@@ -22,7 +22,7 @@ jobs:
 The trigger stays in the caller, and it is `workflow_dispatch`: a run happens
 when a person asks for one, before a release or after a change worth testing.
 What a build checks is the fleet's business. Pass `with:` inputs for the few
-things a repo may legitimately differ on — the Go workflow accepts
+things a repo may legitimately differ on: the Go workflow accepts
 `go-version`, which defaults to stable.
 
 Pinning `@main` rather than a tag is deliberate. A correction to the policy
@@ -32,8 +32,8 @@ is here and not copied into each one.
 ## Calling an action
 
 A reusable workflow is a whole job and brings its own runner. Where the shared
-thing is a handful of steps inside a job the caller already has — a job that has
-checked out, built, and installed something first — it is a composite action
+thing is a handful of steps inside a job the caller already has (a job that has
+checked out, built, and installed something first), it is a composite action
 instead:
 
 ```yaml
